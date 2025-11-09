@@ -143,39 +143,48 @@ backend:
   
   - task: "Export bills to CSV"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/export/csv endpoint using pandas. Needs testing."
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed. CSV export working correctly - generates 1031 bytes with proper headers (Bill Number, Customer Name, etc.), correct content-type (text/csv), and filename (bills_export.csv). Tested with realistic flower shop data."
   
   - task: "Export bills to Excel"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/export/excel endpoint using pandas and openpyxl. Needs testing."
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed. Excel export working correctly - generates 5811 bytes with proper Excel format (ZIP-based), correct content-type (application/vnd.openxmlformats-officedocument.spreadsheetml.sheet), and filename (bills_export.xlsx). Tested with realistic flower shop data."
 
   - task: "Get customer bills"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/customers/{name}/bills endpoint. Needs testing."
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed. Customer bills endpoint working correctly - returns proper list of bills filtered by customer name. Verified all returned bills belong to the requested customer. Tested with realistic flower shop customers (Priya Sharma, Rajesh Kumar, etc.)."
 
 frontend:
   - task: "Bill generation form with dynamic items"
